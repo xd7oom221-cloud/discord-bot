@@ -27,10 +27,10 @@ async def on_ready():
         embed = discord.Embed(
             description=(
                 "⚠️ **Do NOT post in this channel | لا ترسل في هذا الروم** ⚠️\n\n"
-                "هذا الروم مخصص لرصد البوتات المزعجة والسبام. أي رسالة تُرسل هنا "
-                "ستؤدي إلى إسكاتك (Timeout) لمدة 7 أيام وتغيير اسمك!\n\n"
-                "**This channel exists to catch spam bots. Any message sent here "
-                "will trigger an automatic 7-day timeout and a nickname change**"
+                "هذا الروم مخصص لرصد البوتات المزعجة والسبام أي رسالة تُرسل هناا "
+                "ستؤدي إلى حظر تلقائي"
+                "**This channel exists to catch spam bots. Any message "
+                "sent here will trigger an automatic bane**"
             ),
             color=discord.Color.gold(),
         )
