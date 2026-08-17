@@ -54,7 +54,7 @@ async def on_message(message):
             )
             
             # 3. تغيير اسم الشخص إلى "متهكر" بعد التايم أوت
-            await message.author.edit(nick="متهكر", reason="Honeypot Triggered")
+            await message.author.edit(nick="غبي متهكر", reason="Honeypot Triggered")
             
         except Exception as e:
             print(f"Error handling spam punishment: {e}")
