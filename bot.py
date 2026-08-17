@@ -23,11 +23,12 @@ async def on_ready():
             if message.author == bot.user:
                 return
 
+        # رسالة التنبيه المحدثة (تتكلم عن التايم أوت بدل الحظر)
         embed = discord.Embed(
             description=(
                 "⚠️ **Do NOT post in this channel | لا ترسل في هذا الروم** ⚠️\n\n"
                 "هذا الروم مخصص لرصد البوتات المزعجة والسبام. أي رسالة تُرسل هنا "
-                "ستؤدي إلى إسكاتك (Timeout) لمدة 7 أيام، ثم تغيير اسمك إلى 'متهكر'!\n\n"
+                "ستؤدي إلى إسكاتك (Timeout) لمدة 7 أيام وتغيير اسمك!\n\n"
                 "**This channel exists to catch spam bots. Any message sent here "
                 "will trigger an automatic 7-day timeout and a nickname change**"
             ),
@@ -42,10 +43,10 @@ async def on_message(message):
 
     if message.channel.id == TARGET_CHANNEL_ID:
         try:
-            # 1. حذف الرسالة
+            # 1. حذف الرسالة فوراً
             await message.delete()
 
-            # 2. إعطاء التايم أوت لمدة 7 أيام أولاً
+            # 2. إعطاء التايم أوت (إسكات) لمدة 7 أيام
             timeout_duration = timedelta(days=7)
             await message.author.timeout(
                 timeout_duration,
@@ -53,7 +54,7 @@ async def on_message(message):
             )
             
             # 3. تغيير اسم الشخص إلى "متهكر" بعد التايم أوت
-            await message.author.edit(nick="غبي متهكر", reason="Honeypot Triggered")
+            await message.author.edit(nick="متهكر", reason="Honeypot Triggered")
             
         except Exception as e:
             print(f"Error handling spam punishment: {e}")
